@@ -1,0 +1,302 @@
+# SkySpotter User Guide
+
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.3.
+
+## Quick start
+
+You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network, and a phone to look up your location.
+
+1. **Plug in the USB-C cable.** In normal landscape position the port is on the left. The start-up screen stays for 10 seconds and ignores taps.
+2. **Join Wi-Fi.** Tap **SETTINGS** > **Wi-Fi and network** > **Wi-Fi settings** > **Nearby**. Tap your network, enter its password, tap **Done**, then **Connect and save**.
+3. **Set your location.** Tap **SETTINGS** > **Location** > **How to find a code** and scan the QR code with your phone, or open [plus.codes/map](https://plus.codes/map). Find where the display sits and copy the full code. Then tap **Back** > **Enter a location code**, enter it, tap **Review**, then **Use this location**.
+4. **Set the radar range.** Tap **SETTINGS** > **Aircraft shown** > **Radar range**, enter 1 to 100 km, then tap **Apply**.
+5. **Tap OVERHEAD.** Once the top right reads **LIVE / ADSB.FI**, aircraft appear as they come into range. Until then you see the clock and weather.
+
+Until you set a location, SkySpotter uses downtown Toronto with a 20 km range. Your settings survive a power cut.
+
+## Main pages
+
+Five buttons along the bottom open **OVERHEAD**, **RADAR**, **HISTORY** and **SETTINGS**, and pause or resume live data.
+
+### Overhead
+
+Overhead shows one aircraft at a time and moves to the next every 15 seconds. It covers the eight nearest airborne aircraft that are in range and match your Aircraft shown settings.
+
+![Overhead page with eight numbered areas, showing a sample Montréal to Los Angeles flight](img/overhead.png)
+
+Sample flight; the numbers match the table below.
+
+| No. | What you see | Tap it to |
+| --- | --- | --- |
+| 1 | Saved location in use, or "SkySpotter" | Open Wi-Fi and network |
+| 2 | Position in the list, such as "1 of 5" | Step with **<** and **>**, or tap the count to pick from a list |
+| 3 | Wi-Fi signal and live data status | Open Wi-Fi and network |
+| 4 | Route map: green is flown, grey is still to go | Open aircraft details |
+| 5 | Photo, or the airline logo if there is no photo | Open the photo page (photo) or aircraft details (logo) |
+| 6 | Operator, model, registration, altitude and speed | Open aircraft details |
+| 7 | Route, callsign, distance flown and to go, time to arrival | Open aircraft details |
+| 8 | Page buttons | Change page, or pause |
+
+- **Arrows** hold your choice for 60 seconds, then cycling resumes.
+- **Picking from the list** holds that aircraft until it leaves range. To release it sooner, tap the count, then **Resume cycling**.
+- **ETA** is time remaining, not a clock time. It is estimated from distance and current speed.
+- **No known route?** The map shows your local area, and the bar shows the aircraft's distance from you. The same happens with **Route not confirmed**, which means the listed route does not fit where the aircraft is.
+
+### Clock and weather
+
+With no matching aircraft in range, Overhead shows the local time, current weather, a three-day outlook and the last aircraft seen. It switches back when an aircraft appears. Local time follows the location you set, including daylight saving, so there is no time zone to choose.
+
+![Overhead with no aircraft in range, showing the clock, weather and three-day outlook](img/idle.png)
+
+### Aircraft details and photo
+
+Details lists the registration, type, operator and route, and whether the aircraft is climbing, descending or level. Tap **PHOTO** for a larger picture, the photographer's credit and a QR code linking to the original. Photos come from an archive, so the livery may have changed.
+
+![Aircraft details page with Photo and Back buttons](img/details.png)
+
+### Radar
+
+Radar plots aircraft around your location with north at the top. Each ring is a quarter of your radar range, and the gold aircraft is the one selected on Overhead. Watchlist aircraft have an orange ring, or red for an emergency. Tap a callsign in the list for its details; the symbols on the plot do not respond to taps.
+
+![Radar page with range rings and a list of nearby aircraft; one watchlist aircraft is ringed in orange](img/radar.png)
+
+### History
+
+History lists the last six aircraft selected on Overhead, newest first, with the local time each was selected. The list clears when SkySpotter restarts. This page also opens **Follow a flight** and the **Logbook**.
+
+![History page with times and callsigns](img/history.png)
+![Logbook with counts, top airlines and records](img/logbook.png)
+
+### Follow a flight
+
+Follow one flight anywhere in the world that the data source’s receivers cover, instead of the area around you.
+
+1. Tap **HISTORY** > **Follow a flight**.
+2. Enter a callsign or registration, then tap **Callsign** or **Registration** to match. Use the callsign, such as ACA787, not the ticket number AC787.
+3. Overhead shows the flight once it is airborne. Until then, it tells you whether the flight is on the ground or not in coverage.
+
+SkySpotter returns to your area 10 minutes after the flight lands. To stop sooner, tap **HISTORY**, then the button that reads **Stop** and the flight’s name. A restart also ends it.
+
+![Keyboard for entering a flight to follow](img/follow-entry.png)
+![Waiting screen with a Stop following button](img/follow-waiting.png)
+
+### Logbook
+
+The Logbook counts the aircraft SkySpotter has shown today, in the last 7 days and overall. It also lists the top airlines and types, and the closest, highest and fastest aircraft.
+
+- Each aircraft counts once a day. A restart can count one again.
+- Flights you follow are not counted.
+- Counts save every 30 minutes, so a power cut can lose the most recent ones.
+- To erase everything, tap **Reset logbook** twice.
+
+### Pause
+
+**PAUSE** stops live data and clears the aircraft; the clock and weather keep running. Tap **RESUME** to start again.
+
+## Settings
+
+The Settings menu shows the current value beside each item.
+
+![Settings menu with seven items](img/settings.png)
+
+### Location
+
+SkySpotter has no GPS, so you tell it where it is. Joining a different Wi-Fi network never changes the location.
+
+![How to find a code, with a QR code that opens plus.codes/map](img/find-code.png)
+
+- **Enter a location code:** use a full plus code, with 8 characters before the **+** and 2 to 7 after. SkySpotter adds the + for you. Short codes with a town name do not work.
+- **Save a location:** tap **Saved locations** > **Save current location as...** and enter a name of up to 20 characters. Reusing a name overwrites that entry.
+- **Switch location:** tap a saved location. Overhead opens with the new position in use.
+- **Delete a location:** tap **Delete**, then **Confirm**.
+
+SkySpotter keeps six locations. A seventh replaces the one used least recently.
+
+![Entering a location code](img/location-code.png)
+![Checking the location before use](img/location-check.png)
+
+### Aircraft shown
+
+These settings decide which aircraft appear on Overhead and Radar.
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| Radar range | 1 to 100 km, always entered in kilometres | 20 km |
+| Lowest altitude | Any, 1,000, 2,000, 5,000 or 10,000 ft | Any |
+| Highest altitude | No limit, 10,000, 20,000 or 30,000 ft | No limit |
+| Aircraft types | All, airliners and jets, no helicopters | All |
+| Viewing direction | Eight compass directions, ±45°, ±60° or ±90° wide, or all | All directions |
+
+Use **Viewing direction** to match a window: choose the way it faces and how wide the view is. Aircraft with an unknown altitude or type are never hidden by those filters. **Show all aircraft** clears every filter but keeps the radar range.
+
+![Aircraft shown settings](img/aircraft-shown.png)
+![Compass for choosing a viewing direction](img/direction.png)
+
+### Watchlist
+
+The Watchlist alerts you when an aircraft of interest appears. Tap **Aircraft shown** > **Watchlist** to change it.
+
+- **Emergencies:** aircraft sending code 7500 (hijack), 7600 (radio failure) or 7700 (emergency). On by default.
+- **Rare heavies:** the A380, 747, An-124, An-225, C-5 and Beluga families. On by default.
+- **Your own entries:** up to five registrations, aircraft types or callsigns.
+
+A match shows a banner for 30 seconds, orange for most and red for emergencies. Tap it to see the aircraft. Each aircraft alerts once every 30 minutes at most, and only if it passes your other filters.
+
+![Watchlist settings](img/watchlist.png)
+![Orange watchlist banner above the page buttons](img/banner.png)
+
+### Display
+
+Each tap on a row moves to the next option and saves it.
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| Distance | Kilometres, nautical miles, miles | Kilometres |
+| Altitude | Feet, metres | Feet |
+| Speed | km/h, knots, miles/hour | km/h |
+| Cycle flights | Off, every 15, 30 or 60 seconds | Every 15 seconds |
+
+With cycling off, Overhead follows the nearest aircraft. **Restore defaults** resets these four settings only.
+
+### Screen
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| Brightness | 25, 50, 75 or 100% | 100% |
+| Night mode | Off, dim, screen off | Off |
+| Night hours | Start at 21:00, 22:00, 23:00 or 00:00; end at 06:00 or 07:00 | 22:00 to 07:00 |
+| No aircraft in range | Clock and weather, waiting message | Clock and weather |
+| Clock | 24-hour, 12-hour | 24-hour |
+| Temperature | °C, °F | °C |
+
+During night hours, the first tap only lights the screen. It stays lit for a minute after your last tap. Night mode starts working once SkySpotter knows the local time.
+
+![Screen settings with their default values](img/screen.png)
+
+### Wi-Fi and network
+
+The Wi-Fi icon on the main pages shows signal strength. All three segments lit is strong, one is weak, and none means not connected.
+
+- **Add a network:** tap **Wi-Fi settings** > **Nearby**, choose it, enter the password and tap **Connect and save**. It is saved only after it connects.
+- **Hidden network:** tap the **Network** field and type the name exactly.
+- **Moving between places:** SkySpotter remembers four networks and joins the strongest one it can find. A fifth replaces the one used least recently.
+- **Remove a network:** tap **Saved networks** > **Forget** > **Confirm**.
+- **Turn Wi-Fi off:** tap the **Wi-Fi** row. Saved networks are kept.
+
+![Nearby networks list](img/nearby.png)
+![Password keyboard](img/keyboard.png)
+
+Open networks, and those that need a web sign-in page, are not supported. Passwords must be 8 to 63 characters. For an iPhone hotspot, turn on **Maximize Compatibility** on the phone.
+
+On the keyboard, tap **shift** once for one capital or twice for caps lock. Tap **#+=** for symbols. **Show** reveals the password as you type.
+
+### Reset all settings
+
+This returns SkySpotter to its out-of-the-box settings. It cannot be undone, and you will need to set up Wi-Fi and your location again.
+
+1. Tap **SETTINGS** > **About** > **Reset all settings...**
+2. Read what will be erased, then tap **Continue**.
+3. Wait for **Erase and restart** to turn red, then tap it. To back out, tap **Keep my settings**.
+
+- **Erased:** location, radar range, saved locations, Wi-Fi networks, display and screen settings, filters, watchlist and logbook.
+- **Kept:** the software version, update access and the **Install automatically** setting.
+
+![What the reset erases and keeps](img/reset-1.png)
+![Final reset confirmation](img/reset-2.png)
+
+## Software updates
+
+SkySpotter checks for a new version shortly after it starts and then every hour. Nothing is installed until you approve it, unless you turn on **Install automatically**.
+
+1. Tap **SETTINGS** > **Updates** > **Check now**.
+2. If a version is available, tap **Install**. This works once SkySpotter has been running for 30 seconds.
+3. **Keep the power connected.** The updater screen shows progress as a percentage, then SkySpotter restarts.
+4. Return to **Updates** and confirm the new version number.
+
+Your networks, locations, settings, watchlist and logbook are kept.
+
+### If an update fails
+
+Wait first; the updater recovers from most failures by itself.
+
+- **Nothing was written:** SkySpotter returns after 60 seconds on its existing version.
+- **The install was cut short:** the updater retries after 1 minute, then at increasing intervals of up to 30 minutes. Keep it powered and within Wi-Fi range.
+- **To act sooner:** tap **RETRY UPDATE** or **RETURN TO SKYSPOTTER**. Return works only if the installed version is intact.
+- **The message mentions USB recovery:** the display needs to be repaired from a computer by whoever maintains it.
+
+**Install automatically** is off by default. With it on, SkySpotter installs each new version when it finds one, then restarts. After a failed update it waits an hour before trying again.
+
+## Troubleshooting
+
+Start with the status at the top right of the main pages. Tap it to see the connection and the reason for any failure.
+
+### Live data status
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| LIVE / ADSB.FI | Working normally | Nothing |
+| LIVE / ADSB.LOL | Working on the backup source | Nothing; it retries the main source every 5 minutes |
+| LIVE / WAITING or FETCHING | Requesting data | Wait a few seconds |
+| LIVE / RETRYING | The last request failed | Wait; if it persists, check the Wi-Fi signal |
+| LIVE / WIFI OFFLINE | Not connected to Wi-Fi | Check **Wi-Fi and network** |
+| LIVE / CLOCK WAIT | Waiting for the time from the internet | Wait; if it persists, check that the network has internet access |
+| LIVE / BLOCKED | The data source refused access or failed a security check | Tap **PAUSE**, then **RESUME**; if it returns, try again later |
+| LIVE / PAUSED | You paused it | Tap **RESUME** |
+
+### Common problems
+
+| Problem | Likely cause | What to do |
+| --- | --- | --- |
+| Clock and weather, or "NO FRESH AIRCRAFT", instead of a flight | Nothing airborne in range matches your settings | Check the location and Aircraft shown, then increase the radar range |
+| Aircraft seen overhead but not on screen | A filter hides it, it is not in the source's data, or eight others are nearer | Tap Show all aircraft in Aircraft shown; if the area is busy, reduce the radar range |
+| Route or operator unavailable | No record for that flight, common for private aircraft | Nothing; SkySpotter does not guess missing details |
+| Route looks wrong | Routes are stored by callsign, and airlines reuse callsigns | Treat the route as a guide; SkySpotter marks one that does not fit as “Route not confirmed” |
+| Wi-Fi network missing from Nearby | It is 5 GHz only, out of range, or not among the six strongest | Enable 2.4 GHz on the router, move closer, or tap **Type a name** |
+| "New network failed twice" | Wrong password or weak signal | Re-enter the password using **Show** |
+| A "?" in a network name | The name has a character the screen cannot show | Select it as normal; it still connects |
+| Weak signal close to the router | The internal antenna may be disconnected | Compare the reading in **Nearby**: about −35 dBm is strong, −77 dBm or lower is unreliable |
+| "Update access denied (HTTP 401)" | The device's update access key has expired or been replaced | Ask the maintainer to store a new key over USB; live tracking is unaffected |
+| Taps ignored after power-on | The start-up screen is showing | Wait 10 seconds |
+| Screen is dim or dark at night | Night mode is on | Tap once to light it, then tap again to use it |
+| Clock shows “--:--” or weather is missing | The weather service has not replied for this location yet | Wait a few minutes; if it persists, check Wi-Fi and network |
+| Followed flight stays “Not in coverage yet” | It has not departed, is out of receiver range, or was entered differently | Check the callsign, or try the registration |
+
+For a connection fault that persists, run **Wi-Fi and network** > **Connection test**. All four checks should read **Pass**. If the screen stops responding, unplug the power and reconnect it, but never during an update.
+
+## Reference
+
+SkySpotter is for interest only. Do not use it for navigation or safety decisions.
+
+| Item | Value |
+| --- | --- |
+| Position updates | Every 10 seconds at most |
+| Aircraft removed from view | When its last position is more than 15 seconds old |
+| Aircraft tracked at once | 8 nearest that match your settings, airborne only |
+| Radar range | 1 to 100 km |
+| Saved Wi-Fi networks | 4 |
+| Saved locations | 6 |
+| Your own watchlist entries | 5 |
+| Weather updates | Every 30 minutes at most |
+| Wi-Fi | 2.4 GHz, password-protected |
+| Power | USB-C, 5 V |
+
+### Data sources
+
+| Information | Source |
+| --- | --- |
+| Aircraft positions | adsb.fi (personal use); adsb.lol as backup |
+| Aircraft and operator | adsbdb.com |
+| Routes | VRS standing data through adsb.lol; adsbdb.com as a second check |
+| Photographs | planespotters.net, credited on screen |
+| Weather and local time | Open-Meteo.com (CC BY 4.0) |
+| Maps | Natural Earth |
+
+### Privacy
+
+SkySpotter sends its set location to the position sources so they can return nearby aircraft. The weather service receives it rounded to about 1 km. Following a flight sends its callsign or registration. Wi-Fi passwords are stored on the device without encryption. Before passing it on, use Reset all settings to erase your networks, locations, watchlist and logbook. The update access key stays on the device.
+
+## About
+
+**Designed and Built by Robert W. Ayres**
+
+SkySpotter is a standalone aircraft tracking display. To see its version, build and device ID, tap **SETTINGS** > **About**. The device ID tells one display from another.
