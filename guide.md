@@ -1,6 +1,6 @@
 # SkySpotter User Guide
 
-SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.3.
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.4.
 
 ## Quick start
 
@@ -300,3 +300,8 @@ SkySpotter sends its set location to the position sources so they can return nea
 **Designed and Built by Robert W. Ayres**
 
 SkySpotter is a standalone aircraft tracking display. To see its version, build and device ID, tap **SETTINGS** > **About**. The device ID tells one display from another.
+
+To open this guide on your phone, tap **SETTINGS** > **About** > **User guide** and scan the QR code, or go to [edpork.github.io/skyspotter-guide](https://edpork.github.io/skyspotter-guide/).
+
+![About page with version, data sources and the User guide button](img/about.png)
+![User guide page with a QR code that opens this guide](img/user-guide.png)
