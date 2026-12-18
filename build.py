@@ -6,7 +6,7 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent
-UPDATED = '16 December 2026'
+UPDATED = '18 December 2026'
 text = (ROOT / 'guide.md').read_text()
 version = re.search(r'firmware (\d+\.\d+\.\d+)', text).group(1)
 text = re.sub(r'^# .*\n', '', text, count=1)

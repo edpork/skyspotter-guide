@@ -1,16 +1,18 @@
 # SkySpotter User Guide
 
-SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.4.
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.5.
 
 ## Quick start
 
 You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network, and a phone to look up your location.
 
-1. **Plug in the USB-C cable.** In normal landscape position the port is on the left. The start-up screen stays for 10 seconds and ignores taps.
+1. **Plug in the USB-C cable.** In normal landscape position the port is on the left. The start-up screen stays for 10 seconds and ignores taps. It shows the firmware version and the address of this guide.
 2. **Join Wi-Fi.** Tap **SETTINGS** > **Wi-Fi and network** > **Wi-Fi settings** > **Nearby**. Tap your network, enter its password, tap **Done**, then **Connect and save**.
 3. **Set your location.** Tap **SETTINGS** > **Location** > **How to find a code** and scan the QR code with your phone, or open [plus.codes/map](https://plus.codes/map). Find where the display sits and copy the full code. Then tap **Back** > **Enter a location code**, enter it, tap **Review**, then **Use this location**.
 4. **Set the radar range.** Tap **SETTINGS** > **Aircraft shown** > **Radar range**, enter 1 to 100 km, then tap **Apply**.
 5. **Tap OVERHEAD.** Once the top right reads **LIVE / ADSB.FI**, aircraft appear as they come into range. Until then you see the clock and weather.
+
+![Start-up screen with the firmware version and the address of this guide](img/startup.png)
 
 Until you set a location, SkySpotter uses downtown Toronto with a 20 km range. Your settings survive a power cut.
 
@@ -230,14 +232,16 @@ Wait first; the updater recovers from most failures by itself.
 
 Start with the status at the top right of the main pages. Tap it to see the connection and the reason for any failure.
 
+SkySpotter gets positions from adsb.fi and switches to the backup, adsb.lol, by itself if adsb.fi fails twice in a row. It checks adsb.fi every 5 minutes and goes back when the check succeeds, or at once if adsb.lol also fails twice in a row. You don't need to do anything when the source changes.
+
 ### Live data status
 
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | LIVE / ADSB.FI | Working normally | Nothing |
-| LIVE / ADSB.LOL | Working on the backup source | Nothing; it retries the main source every 5 minutes |
+| LIVE / ADSB.LOL | Working on the backup source | Nothing; it tries the main source again every 5 minutes, or at once if the backup fails twice in a row |
 | LIVE / WAITING or FETCHING | Requesting data | Wait a few seconds |
-| LIVE / RETRYING | The last request failed | Wait; if it persists, check the Wi-Fi signal |
+| LIVE / RETRYING | The last request failed | Nothing; short spells are normal. If it lasts more than a few minutes, check the Wi-Fi signal |
 | LIVE / WIFI OFFLINE | Not connected to Wi-Fi | Check **Wi-Fi and network** |
 | LIVE / CLOCK WAIT | Waiting for the time from the internet | Wait; if it persists, check that the network has internet access |
 | LIVE / BLOCKED | The data source refused access or failed a security check | Tap **PAUSE**, then **RESUME**; if it returns, try again later |
@@ -289,7 +293,9 @@ SkySpotter is for interest only. Do not use it for navigation or safety decision
 | Routes | VRS standing data through adsb.lol; adsbdb.com as a second check |
 | Photographs | planespotters.net, credited on screen |
 | Weather and local time | Open-Meteo.com (CC BY 4.0) |
-| Maps | Natural Earth |
+| Maps | Natural Earth (public domain) |
+| Typeface | Roboto (SIL Open Font License 1.1) |
+| Airline logos | Wikimedia Commons; see [Credits](credits.html) |
 
 ### Privacy
 
@@ -305,3 +311,18 @@ To open this guide on your phone, tap **SETTINGS** > **About** > **User guide** 
 
 ![About page with version, data sources and the User guide button](img/about.png)
 ![User guide page with a QR code that opens this guide](img/user-guide.png)
+
+### Credits
+
+SkySpotter relies on these services and assets:
+
+- **Aircraft positions:** [adsb.fi](https://adsb.fi/), used under its personal-use terms, with [adsb.lol](https://adsb.lol/) (ODbL) as backup.
+- **Aircraft and operators:** [ADSBdb](https://www.adsbdb.com/), whose aircraft data credits PlaneBase.
+- **Routes:** [Virtual Radar Server standing data](https://github.com/vradarserver/standing-data) (CC0), served by adsb.lol; ADSBdb as a second check.
+- **Photographs:** [Planespotters.net](https://www.planespotters.net/). Each photo remains its photographer's work and is credited on screen.
+- **Weather and local time:** [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+- **Maps:** Made with [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- **Typeface:** [Roboto](https://github.com/googlefonts/roboto-classic), Copyright 2011 The Roboto Project Authors, SIL Open Font License 1.1.
+- **Airline logos:** 591 logos from Wikimedia Commons, most in the public domain. Sources, artists and licences are on the [Credits page](credits.html).
+
+SkySpotter is independent and not endorsed by any airline or data provider. Trademarks remain with their owners.
