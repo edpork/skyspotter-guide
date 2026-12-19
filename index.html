@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><h1>SkySpotter User Guide</h1><p>Firmware 0.4.5 · Updated 18 December 2026<span class="pdf"> · <a href="SkySpotter-User-Guide.pdf">PDF for printing</a></span></p></div></header>
+<header><div class="wrap"><h1>SkySpotter User Guide</h1><p>Firmware 0.4.6 · Updated 18 December 2026<span class="pdf"> · <a href="SkySpotter-User-Guide.pdf">PDF for printing</a></span></p></div></header>
 <main class="wrap">
 <details class="contents"><summary>Contents</summary><div class="toc">
 <ul>
@@ -55,17 +55,30 @@
 </ul>
 </div>
 </details>
-<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.5.</p>
+<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.6.</p>
 <h2 id="quick-start">Quick start</h2>
-<p>You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network, and a phone to look up your location.</p>
+<p>You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network and its password, and a phone to look up your location.</p>
 <ol>
 <li><strong>Plug in the USB-C cable.</strong> In normal landscape position the port is on the left. The start-up screen stays for 10 seconds and ignores taps. It shows the firmware version and the address of this guide.</li>
-<li><strong>Join Wi-Fi.</strong> Tap <strong>SETTINGS</strong> &gt; <strong>Wi-Fi and network</strong> &gt; <strong>Wi-Fi settings</strong> &gt; <strong>Nearby</strong>. Tap your network, enter its password, tap <strong>Done</strong>, then <strong>Connect and save</strong>.</li>
-<li><strong>Set your location.</strong> Tap <strong>SETTINGS</strong> &gt; <strong>Location</strong> &gt; <strong>How to find a code</strong> and scan the QR code with your phone, or open <a href="https://plus.codes/map">plus.codes/map</a>. Find where the display sits and copy the full code. Then tap <strong>Back</strong> &gt; <strong>Enter a location code</strong>, enter it, tap <strong>Review</strong>, then <strong>Use this location</strong>.</li>
-<li><strong>Set the radar range.</strong> Tap <strong>SETTINGS</strong> &gt; <strong>Aircraft shown</strong> &gt; <strong>Radar range</strong>, enter 1 to 100 km, then tap <strong>Apply</strong>.</li>
-<li><strong>Tap OVERHEAD.</strong> Once the top right reads <strong>LIVE / ADSB.FI</strong>, aircraft appear as they come into range. Until then you see the clock and weather.</li>
+<li><strong>Follow set-up.</strong> On a new display, or after Reset all settings, set-up opens by itself. Tap <strong>Start</strong>, then work through five steps. <strong>Back</strong> returns to the previous step.<ul>
+<li><strong>Wi-Fi:</strong> tap <strong>Choose network</strong>, pick yours, enter its password, then tap <strong>Done</strong> and <strong>Connect and save</strong>. Set-up returns once the display has joined; tap <strong>Next</strong>.</li>
+<li><strong>Updates:</strong> SkySpotter checks for a newer version. If one is available, tap <strong>Install now</strong>; the display restarts and set-up begins again with Wi-Fi already joined. Otherwise tap <strong>Next</strong>.</li>
+<li><strong>Location:</strong> scan the QR code with your phone, or open <a href="https://plus.codes/map">plus.codes/map</a>. Find where the display sits and note its full code. Tap <strong>Enter the code</strong>, enter it, tap <strong>Review</strong>, then <strong>Use this location</strong>. Tap <strong>Next</strong>.</li>
+<li><strong>Units:</strong> distance, altitude and speed start as kilometres, feet and knots. Tap a row to change it, then tap <strong>Next</strong>.</li>
+<li><strong>All set:</strong> tap <strong>Finish</strong> to open Overhead.</li>
+</ul>
+</li>
+<li><strong>Set the radar range.</strong> Tap <strong>SETTINGS</strong> &gt; <strong>Aircraft shown</strong> &gt; <strong>Radar range</strong>, enter 1 to 100 km, then tap <strong>Apply</strong>. The default is 20 km.</li>
+<li><strong>Watch the status.</strong> Once the top right reads <strong>LIVE / ADSB.FI</strong>, aircraft appear as they come into range. Until then you see the clock and weather.</li>
 </ol>
 <div class="shots"><img loading="lazy" alt="Start-up screen with the firmware version and the address of this guide" src="img/startup.png" /></div>
+<div class="shots"><img loading="lazy" alt="Set-up Welcome page with Set up later and Start" src="img/setup-welcome.png" />
+<img loading="lazy" alt="Set-up Wi-Fi step, before a network is joined" src="img/setup-wifi.png" />
+<img loading="lazy" alt="Set-up Updates step, showing SkySpotter is up to date" src="img/setup-updates.png" />
+<img loading="lazy" alt="Set-up Location step with a QR code that opens plus.codes/map" src="img/setup-location.png" />
+<img loading="lazy" alt="Set-up Units step with kilometres, feet and knots" src="img/setup-units.png" />
+<img loading="lazy" alt="Set-up All set page with the user guide QR code" src="img/setup-done.png" /></div>
+<p><strong>Set up later</strong> skips set-up until the next restart. Set-up returns at each start until a location is saved. To set up by hand instead, join Wi-Fi under <strong>SETTINGS</strong> &gt; <strong>Wi-Fi and network</strong> and set your location under <strong>SETTINGS</strong> &gt; <strong>Location</strong>.</p>
 <p>Until you set a location, SkySpotter uses downtown Toronto with a 20 km range. Your settings survive a power cut.</p>
 <h2 id="main-pages">Main pages</h2>
 <p>Five buttons along the bottom open <strong>OVERHEAD</strong>, <strong>RADAR</strong>, <strong>HISTORY</strong> and <strong>SETTINGS</strong>, and pause or resume live data.</p>
@@ -253,7 +266,7 @@
 <tr>
 <td>Speed</td>
 <td>km/h, knots, miles/hour</td>
-<td>km/h</td>
+<td>Knots</td>
 </tr>
 <tr>
 <td>Cycle flights</td>
@@ -321,7 +334,7 @@
 <p>Open networks, and those that need a web sign-in page, are not supported. Passwords must be 8 to 63 characters. For an iPhone hotspot, turn on <strong>Maximize Compatibility</strong> on the phone.</p>
 <p>On the keyboard, tap <strong>shift</strong> once for one capital or twice for caps lock. Tap <strong>#+=</strong> for symbols. <strong>Show</strong> reveals the password as you type.</p>
 <h3 id="reset-all-settings">Reset all settings</h3>
-<p>This returns SkySpotter to its out-of-the-box settings. It cannot be undone, and you will need to set up Wi-Fi and your location again.</p>
+<p>This returns SkySpotter to its out-of-the-box settings. It cannot be undone. After the restart, set-up opens so you can join Wi-Fi and set your location again.</p>
 <ol>
 <li>Tap <strong>SETTINGS</strong> &gt; <strong>About</strong> &gt; <strong>Reset all settings...</strong></li>
 <li>Read what will be erased, then tap <strong>Continue</strong>.</li>
@@ -350,6 +363,7 @@
 <li><strong>To act sooner:</strong> tap <strong>RETRY UPDATE</strong> or <strong>RETURN TO SKYSPOTTER</strong>. Return works only if the installed version is intact.</li>
 <li><strong>The message mentions USB recovery:</strong> the display needs to be repaired from a computer by whoever maintains it.</li>
 </ul>
+<p>If set-up says "Updates are not set up on this display", or <strong>Updates</strong> says a USB tool is required, the display has no update access key. Whoever maintains the display can store one over USB. Live tracking works without it.</p>
 <p><strong>Install automatically</strong> is off by default. With it on, SkySpotter installs each new version when it finds one, then restarts. After a failed update it waits an hour before trying again.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>Start with the status at the top right of the main pages. Tap it to see the connection and the reason for any failure.</p>
