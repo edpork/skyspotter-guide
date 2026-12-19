@@ -1,6 +1,6 @@
 # SkySpotter User Guide
 
-SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.6.
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.7.
 
 ## Quick start
 
@@ -54,6 +54,7 @@ Sample flight; the numbers match the table below.
 
 - **Arrows** hold your choice for 60 seconds, then cycling resumes.
 - **Picking from the list** holds that aircraft until it leaves range. To release it sooner, tap the count, then **Resume cycling**.
+- **Altitude mark:** ▲ after ALTITUDE means the aircraft is climbing, ▼ descending, and a short bar level. No mark means the rate is unknown.
 - **ETA** is time remaining, not a clock time. It is estimated from distance and current speed.
 - **No known route?** The map shows your local area, and the bar shows the aircraft's distance from you. The same happens with **Route not confirmed**, which means the listed route does not fit where the aircraft is.
 

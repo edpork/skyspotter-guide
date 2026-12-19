@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = 'firmware 0.4.6 (4f885b2)'
+SOURCE = 'firmware 0.4.7 (bd95817)'
 UPDATED = '18 December 2026'
 NEEDS_ATTRIBUTION = ('CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 4.0', 'CC BY 2.5')
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
@@ -67,7 +67,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><h1>SkySpotter Credits</h1><p>Firmware 0.4.6 · Updated {UPDATED} · <a href="./">User guide</a></p></div></header>
+<header><div class="wrap"><h1>SkySpotter Credits</h1><p>Firmware 0.4.7 · Updated {UPDATED} · <a href="./">User guide</a></p></div></header>
 <main class="wrap">
 <p><b>Designed and Built by Robert W. Ayres.</b> SkySpotter is independent and not endorsed by any airline, data provider or rights holder. Trademarks remain with their owners.</p>
 <details class="contents"><summary>Contents</summary><ul>
