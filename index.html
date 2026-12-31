@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><h1>SkySpotter User Guide</h1><p>Firmware 0.4.7 · Updated 18 December 2026<span class="pdf"> · <a href="SkySpotter-User-Guide.pdf">PDF for printing</a></span></p></div></header>
+<header><div class="wrap"><h1>SkySpotter User Guide</h1><p>Firmware 0.5.2 · Updated 30 December 2026<span class="pdf"> · <a href="SkySpotter-User-Guide.pdf">PDF for printing</a></span></p></div></header>
 <main class="wrap">
 <details class="contents"><summary>Contents</summary><div class="toc">
 <ul>
@@ -16,6 +16,8 @@
 <li><a href="#main-pages">Main pages</a><ul>
 <li><a href="#overhead">Overhead</a></li>
 <li><a href="#clock-and-weather">Clock and weather</a></li>
+<li><a href="#flights-elsewhere">Flights elsewhere</a></li>
+<li><a href="#airport-weather">Airport weather</a></li>
 <li><a href="#aircraft-details-and-photo">Aircraft details and photo</a></li>
 <li><a href="#radar">Radar</a></li>
 <li><a href="#history">History</a></li>
@@ -35,6 +37,7 @@
 </ul>
 </li>
 <li><a href="#software-updates">Software updates</a><ul>
+<li><a href="#whats-new">What's new</a></li>
 <li><a href="#if-an-update-fails">If an update fails</a></li>
 </ul>
 </li>
@@ -55,7 +58,7 @@
 </ul>
 </div>
 </details>
-<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.7.</p>
+<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network and its password, and a phone to look up your location.</p>
 <ol>
@@ -112,7 +115,7 @@
 </tr>
 <tr>
 <td>4</td>
-<td>Route map: green is flown, grey is still to go</td>
+<td>Route map: green is flown, grey is still to go; a line traces the path the aircraft has actually flown</td>
 <td>Open aircraft details</td>
 </tr>
 <tr>
@@ -127,7 +130,7 @@
 </tr>
 <tr>
 <td>7</td>
-<td>Route, callsign, distance flown and to go, time to arrival</td>
+<td>Route, callsign, distance flown and to go, arrival time</td>
 <td>Open aircraft details</td>
 </tr>
 <tr>
@@ -141,20 +144,77 @@
 <li><strong>Arrows</strong> hold your choice for 60 seconds, then cycling resumes.</li>
 <li><strong>Picking from the list</strong> holds that aircraft until it leaves range. To release it sooner, tap the count, then <strong>Resume cycling</strong>.</li>
 <li><strong>Altitude mark:</strong> ▲ after ALTITUDE means the aircraft is climbing, ▼ descending, and a short bar level. No mark means the rate is unknown.</li>
-<li><strong>ETA</strong> is time remaining, not a clock time. It is estimated from distance and current speed.</li>
+<li><strong>ETA</strong> is the arrival time on the display's clock, such as 18:42, or 6:42 PM with the 12-hour clock. <strong>+1</strong> means arrival is tomorrow. It uses the display's time zone, not the destination's, and is estimated from distance and current speed. Until SkySpotter knows the local time, it shows the time remaining instead, such as 2 h 05 min.</li>
 <li><strong>No known route?</strong> The map shows your local area, and the bar shows the aircraft's distance from you. The same happens with <strong>Route not confirmed</strong>, which means the listed route does not fit where the aircraft is.</li>
 </ul>
 <h3 id="clock-and-weather">Clock and weather</h3>
 <p>With no matching aircraft in range, Overhead shows the local time, current weather, a three-day outlook and the last aircraft seen. It switches back when an aircraft appears. Local time follows the location you set, including daylight saving, so there is no time zone to choose.</p>
 <div class="shots"><img loading="lazy" alt="Overhead with no aircraft in range, showing the clock, weather and three-day outlook" src="img/idle.png" /></div>
+<p>This is the default for <strong>SETTINGS</strong> &gt; <strong>Screen</strong> &gt; <strong>No aircraft in range</strong>. That setting also offers flights elsewhere, airport weather, or a plain waiting message.</p>
+<h3 id="flights-elsewhere">Flights elsewhere</h3>
+<p>After a minute with nothing in range, Overhead shows aircraft near a busy airport instead, titled "Near Heathrow" or similar, with the usual route, photo and details. SkySpotter checks your own area every 20 seconds, and the first aircraft in range there brings the display straight back.</p>
+<ul>
+<li><strong>Airports:</strong> Los Angeles, Dallas, Chicago, Atlanta, New York, Heathrow, Amsterdam, Paris, Frankfurt, Istanbul, Dubai and Sydney. SkySpotter prefers those where it is daytime.</li>
+<li><strong>Moving on:</strong> it changes airport every 10 minutes, or sooner if one goes quiet.</li>
+<li><strong>Not recorded:</strong> these aircraft never appear in History, the Logbook or watchlist alerts.</li>
+</ul>
+<p>To turn it on, tap <strong>SETTINGS</strong> &gt; <strong>Screen</strong>, then tap <strong>No aircraft in range</strong> until it reads <strong>Flights elsewhere</strong>. It is off by default.</p>
+<h3 id="airport-weather">Airport weather</h3>
+<p>Airport weather shows the latest METAR, the standard aviation weather report, for an airport you choose. It appears whenever nothing is in range.</p>
+<div class="shots"><img loading="lazy" alt="Airport weather for Toronto Pearson in good conditions, with a green VFR badge" src="img/metar-vfr.png" />
+<img loading="lazy" alt="Airport weather for Heathrow in poor conditions, with a red IFR badge" src="img/metar-ifr.png" /></div>
+<ul>
+<li><strong>Top:</strong> the airport code and the display's local time.</li>
+<li><strong>Badge:</strong> the flight category: VFR green, MVFR blue, IFR red, LIFR magenta.</li>
+<li><strong>Report time:</strong> in UTC with its age, such as "2200Z, 23 min ago". It turns gold once the report is more than 3 hours old.</li>
+<li><strong>Wind:</strong> direction in degrees true and speed in knots, with gusts; VRB means variable, and Calm means no wind.</li>
+<li><strong>Visibility</strong> in statute miles (SM), and <strong>ceiling</strong>, the lowest broken (BKN) or overcast (OVC) cloud layer.</li>
+<li><strong>Temperature and dew point</strong> in °C or °F, as set in Screen; <strong>altimeter</strong> pressure in hPa and inHg.</li>
+<li><strong>Raw report</strong> in up to three lines, with the credit "aviationweather.gov".</li>
+</ul>
+<p>To choose the airport:</p>
+<ol>
+<li>Tap <strong>SETTINGS</strong> &gt; <strong>Screen</strong>, then tap <strong>No aircraft in range</strong> until it reads <strong>Flights elsewhere</strong>.</li>
+<li>Tap the row again. The <strong>Airport weather</strong> page opens.</li>
+<li>Enter the airport's 4-character ICAO code, such as CYYZ, KJFK or EGLL, then tap <strong>Save</strong>. <strong>Next option</strong> skips to the waiting message instead.</li>
+</ol>
+<p>The row then reads "Airport weather CYYZ". Tap it to change the airport. The report is refreshed at most every 15 minutes, and only while this screen is chosen. If a refresh fails, the last report stays on screen.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetching the latest report...</td>
+<td>Waiting for the first report</td>
+</tr>
+<tr>
+<td>No recent report from this station. Check the code in Settings &gt; Screen.</td>
+<td>The code is wrong, or the station has not reported recently</td>
+</tr>
+<tr>
+<td>The weather service did not answer. Retrying.</td>
+<td>A refresh failed; SkySpotter tries again by itself</td>
+</tr>
+<tr>
+<td>The weather service refused the request.</td>
+<td>The service turned the request away; try again later</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="aircraft-details-and-photo">Aircraft details and photo</h3>
 <p>Details lists the registration, type, operator and route, and whether the aircraft is climbing, descending or level. Tap <strong>PHOTO</strong> for a larger picture, the photographer's credit and a QR code linking to the original. Photos come from an archive, so the livery may have changed.</p>
 <div class="shots"><img loading="lazy" alt="Aircraft details page with Photo and Back buttons" src="img/details.png" /></div>
 <h3 id="radar">Radar</h3>
-<p>Radar plots aircraft around your location with north at the top. Each ring is a quarter of your radar range, and the gold aircraft is the one selected on Overhead. Watchlist aircraft have an orange ring, or red for an emergency. Tap a callsign in the list for its details; the symbols on the plot do not respond to taps.</p>
-<div class="shots"><img loading="lazy" alt="Radar page with range rings and a list of nearby aircraft; one watchlist aircraft is ringed in orange" src="img/radar.png" /></div>
+<p>Radar plots aircraft around your location with north at the top. Each ring is a quarter of your radar range, and the gold aircraft is the one selected on Overhead. Watchlist aircraft have an orange ring, or red for an emergency. A line behind each aircraft traces where it has flown; the selected aircraft's line is gold. Tap a callsign in the list for its details; the symbols on the plot do not respond to taps.</p>
+<div class="shots"><img loading="lazy" alt="Radar page with range rings and a list of nearby aircraft; one watchlist aircraft is ringed in orange" src="img/radar.png" />
+<img loading="lazy" alt="Radar with the gold flown trail behind the selected aircraft" src="img/radar-trail.png" /></div>
+<p>Trails show best when following a flight for a while: SkySpotter keeps the whole flight, simplified as it grows.</p>
 <h3 id="history">History</h3>
-<p>History lists the last six aircraft selected on Overhead, newest first, with the local time each was selected. The list clears when SkySpotter restarts. This page also opens <strong>Follow a flight</strong> and the <strong>Logbook</strong>.</p>
+<p>History lists the last six aircraft selected on Overhead, newest first, with the local time each was selected. The list clears when SkySpotter restarts. Aircraft from Flights elsewhere are never listed. This page also opens <strong>Follow a flight</strong> and the <strong>Logbook</strong>.</p>
 <div class="shots"><img loading="lazy" alt="History page with times and callsigns" src="img/history.png" />
 <img loading="lazy" alt="Logbook with counts, top airlines and records" src="img/logbook.png" /></div>
 <h3 id="follow-a-flight">Follow a flight</h3>
@@ -162,11 +222,11 @@
 <ol>
 <li>Tap <strong>HISTORY</strong> &gt; <strong>Follow a flight</strong>.</li>
 <li>Enter a callsign or registration, then tap <strong>Callsign</strong> or <strong>Registration</strong> to match. Use the callsign, such as ACA787, not the ticket number AC787.</li>
-<li>Overhead shows the flight once it is airborne. Until then, it tells you whether the flight is on the ground or not in coverage.</li>
+<li>Overhead shows the flight once it is airborne. Until then, Overhead keeps the clock and weather (or airport weather) with a banner such as "Waiting for ACA105", the flight's status and a <strong>Stop</strong> button. With <strong>Waiting message</strong> chosen in Screen, the follow panel below shows instead.</li>
 </ol>
-<p>SkySpotter returns to your area 10 minutes after the flight lands. To stop sooner, tap <strong>HISTORY</strong>, then the button that reads <strong>Stop</strong> and the flight’s name. A restart also ends it.</p>
+<p>SkySpotter returns to your area 10 minutes after the flight lands. To stop sooner, tap <strong>HISTORY</strong>, then the button that reads <strong>Stop</strong> and the flight’s name. A follow carries on after a restart or power cut.</p>
 <div class="shots"><img loading="lazy" alt="Keyboard for entering a flight to follow" src="img/follow-entry.png" />
-<img loading="lazy" alt="Waiting screen with a Stop following button" src="img/follow-waiting.png" /></div>
+<img loading="lazy" alt="Follow panel, shown with Waiting message, with a Stop following button" src="img/follow-waiting.png" /></div>
 <h3 id="logbook">Logbook</h3>
 <p>The Logbook counts the aircraft SkySpotter has shown today, in the last 7 days and overall. It also lists the top airlines and types, and the closest, highest and fastest aircraft.</p>
 <ul>
@@ -230,7 +290,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Use <strong>Viewing direction</strong> to match a window: choose the way it faces and how wide the view is. Aircraft with an unknown altitude or type are never hidden by those filters. <strong>Show all aircraft</strong> clears every filter but keeps the radar range.</p>
+<p>Use <strong>Viewing direction</strong> to match a window: choose the way it faces and how wide the view is. Aircraft with an unknown altitude or type are never hidden by those filters. Watchlist aircraft always show, whatever these filters say, as long as they are within the radar range. <strong>Show all aircraft</strong> clears every filter but keeps the radar range.</p>
 <div class="shots"><img loading="lazy" alt="Aircraft shown settings" src="img/aircraft-shown.png" />
 <img loading="lazy" alt="Compass for choosing a viewing direction" src="img/direction.png" /></div>
 <h3 id="watchlist">Watchlist</h3>
@@ -240,7 +300,7 @@
 <li><strong>Rare heavies:</strong> the A380, 747, An-124, An-225, C-5 and Beluga families. On by default.</li>
 <li><strong>Your own entries:</strong> up to five registrations, aircraft types or callsigns.</li>
 </ul>
-<p>A match shows a banner for 30 seconds, orange for most and red for emergencies. Tap it to see the aircraft. Each aircraft alerts once every 30 minutes at most, and only if it passes your other filters.</p>
+<p>A match shows a banner for 30 seconds, orange for most and red for emergencies. Tap it to see the aircraft. Each aircraft alerts once every 30 minutes at most. Watched aircraft show and alert even when Aircraft shown would hide them, as long as they are within the radar range.</p>
 <div class="shots"><img loading="lazy" alt="Watchlist settings" src="img/watchlist.png" />
 <img loading="lazy" alt="Orange watchlist banner above the page buttons" src="img/banner.png" /></div>
 <h3 id="display">Display</h3>
@@ -304,7 +364,7 @@
 </tr>
 <tr>
 <td>No aircraft in range</td>
-<td>Clock and weather, waiting message</td>
+<td>Clock and weather, flights elsewhere, airport weather, waiting message</td>
 <td>Clock and weather</td>
 </tr>
 <tr>
@@ -342,7 +402,7 @@
 <li>Wait for <strong>Erase and restart</strong> to turn red, then tap it. To back out, tap <strong>Keep my settings</strong>.</li>
 </ol>
 <ul>
-<li><strong>Erased:</strong> location, radar range, saved locations, Wi-Fi networks, display and screen settings, filters, watchlist and logbook.</li>
+<li><strong>Erased:</strong> location, radar range, saved locations, Wi-Fi networks, display and screen settings, filters, watchlist, logbook, the flight being followed, the airport weather code and the record of which What's new screen you have seen.</li>
 <li><strong>Kept:</strong> the software version, update access and the <strong>Install automatically</strong> setting.</li>
 </ul>
 <div class="shots"><img loading="lazy" alt="What the reset erases and keeps" src="img/reset-1.png" />
@@ -356,6 +416,9 @@
 <li>Return to <strong>Updates</strong> and confirm the new version number.</li>
 </ol>
 <p>Your networks, locations, settings, watchlist and logbook are kept.</p>
+<h3 id="whats-new">What's new</h3>
+<p>After each update, a What's new screen follows the start-up screen. It lists the changes, newest first, including any versions the display missed. Tap <strong>OK</strong> to close it; it shows once per version. A new or reset display opens set-up instead.</p>
+<div class="shots"><img loading="lazy" alt="What's new after an update, listing 0.5.2 and 0.5.1" src="img/whats-new.png" /></div>
 <h3 id="if-an-update-fails">If an update fails</h3>
 <p>Wait first; the updater recovers from most failures by itself.</p>
 <ul>
@@ -477,6 +540,21 @@
 <td>Ask the maintainer to store a new key over USB; live tracking is unaffected</td>
 </tr>
 <tr>
+<td>A low aircraft appears despite a high Lowest altitude</td>
+<td>It is on your watchlist, which overrides the filters</td>
+<td>Nothing; edit the Watchlist if you don't want it</td>
+</tr>
+<tr>
+<td>Overhead shows "Near Heathrow" or another airport</td>
+<td><strong>Flights elsewhere</strong> is on and nothing is in range at home</td>
+<td>Nothing; set <strong>No aircraft in range</strong> to another option to stop it</td>
+</tr>
+<tr>
+<td>"No recent report from this station"</td>
+<td>The airport code is wrong, or the station is not reporting</td>
+<td>Check the code in <strong>Screen</strong> &gt; <strong>No aircraft in range</strong></td>
+</tr>
+<tr>
 <td>Taps ignored after power-on</td>
 <td>The start-up screen is showing</td>
 <td>Wait 10 seconds</td>
@@ -542,6 +620,10 @@
 <td>Every 30 minutes at most</td>
 </tr>
 <tr>
+<td>Airport weather updates</td>
+<td>Every 15 minutes at most, only while chosen</td>
+</tr>
+<tr>
 <td>Wi-Fi</td>
 <td>2.4 GHz, password-protected</td>
 </tr>
@@ -581,6 +663,10 @@
 <td>Open-Meteo.com (CC BY 4.0)</td>
 </tr>
 <tr>
+<td>Airport weather</td>
+<td>aviationweather.gov (US Aviation Weather Center, public domain)</td>
+</tr>
+<tr>
 <td>Maps</td>
 <td>Natural Earth (public domain)</td>
 </tr>
@@ -595,7 +681,7 @@
 </tbody>
 </table></div>
 <h3 id="privacy">Privacy</h3>
-<p>SkySpotter sends its set location to the position sources so they can return nearby aircraft. The weather service receives it rounded to about 1 km. Following a flight sends its callsign or registration. Wi-Fi passwords are stored on the device without encryption. Before passing it on, use Reset all settings to erase your networks, locations, watchlist and logbook. The update access key stays on the device.</p>
+<p>SkySpotter sends its set location to the position sources so they can return nearby aircraft. The weather service receives it rounded to about 1 km. Following a flight sends its callsign or registration, and the flight is stored on the device until the follow ends. Airport weather sends only the airport code. Wi-Fi passwords are stored on the device without encryption. Before passing it on, use Reset all settings to erase your networks, locations, watchlist, logbook and stored follow. The update access key stays on the device.</p>
 <h2 id="about">About</h2>
 <p><strong>Designed and Built by Robert W. Ayres</strong></p>
 <p>SkySpotter is a standalone aircraft tracking display. To see its version, build and device ID, tap <strong>SETTINGS</strong> &gt; <strong>About</strong>. The device ID tells one display from another.</p>
@@ -610,6 +696,7 @@
 <li><strong>Routes:</strong> <a href="https://github.com/vradarserver/standing-data">Virtual Radar Server standing data</a> (CC0), served by adsb.lol; ADSBdb as a second check.</li>
 <li><strong>Photographs:</strong> <a href="https://www.planespotters.net/">Planespotters.net</a>. Each photo remains its photographer's work and is credited on screen.</li>
 <li><strong>Weather and local time:</strong> <a href="https://open-meteo.com/">Open-Meteo.com</a>, CC BY 4.0.</li>
+<li><strong>Airport weather:</strong> METAR reports from the <a href="https://aviationweather.gov/">US Aviation Weather Center</a> (aviationweather.gov), US government data in the public domain, credited on screen.</li>
 <li><strong>Maps:</strong> Made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain.</li>
 <li><strong>Typeface:</strong> <a href="https://github.com/googlefonts/roboto-classic">Roboto</a>, Copyright 2011 The Roboto Project Authors, SIL Open Font License 1.1.</li>
 <li><strong>Airline logos:</strong> 591 logos from Wikimedia Commons, most in the public domain. Sources, artists and licences are on the <a href="credits.html">Credits page</a>.</li>

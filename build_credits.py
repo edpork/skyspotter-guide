@@ -12,8 +12,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = 'firmware 0.4.7 (bd95817)'
-UPDATED = '18 December 2026'
+SOURCE = 'firmware 0.5.2 (80e6a70)'
+UPDATED = '30 December 2026'
 NEEDS_ATTRIBUTION = ('CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY 4.0', 'CC BY 2.5')
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 
@@ -67,7 +67,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><h1>SkySpotter Credits</h1><p>Firmware 0.4.7 · Updated {UPDATED} · <a href="./">User guide</a></p></div></header>
+<header><div class="wrap"><h1>SkySpotter Credits</h1><p>Firmware 0.5.2 · Updated {UPDATED} · <a href="./">User guide</a></p></div></header>
 <main class="wrap">
 <p><b>Designed and Built by Robert W. Ayres.</b> SkySpotter is independent and not endorsed by any airline, data provider or rights holder. Trademarks remain with their owners.</p>
 <details class="contents"><summary>Contents</summary><ul>
@@ -83,6 +83,7 @@ page = f'''<!doctype html>
 <tr><td>Routes</td><td><a href="https://github.com/vradarserver/standing-data">Virtual Radar Server standing data</a>, served by <a href="https://github.com/adsblol/vrs-standing-data">adsb.lol</a>; ADSBdb as a second check</td><td>CC0 1.0</td></tr>
 <tr><td>Photographs</td><td><a href="https://www.planespotters.net/">Planespotters.net</a></td><td>Each photo remains its photographer's copyright and is credited on screen with a link to the original. No photos are stored in the firmware.</td></tr>
 <tr><td>Weather and local time</td><td><a href="https://open-meteo.com/">Open-Meteo.com</a></td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td></tr>
+<tr><td>Airport weather (METAR)</td><td><a href="https://aviationweather.gov/">US Aviation Weather Center</a> (aviationweather.gov)</td><td>US government data, public domain; credited on screen</td></tr>
 <tr><td>Radar maps</td><td>Made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>, 1:50m land, lakes and country boundaries</td><td>Public domain</td></tr>
 <tr><td>Typeface</td><td><a href="https://github.com/googlefonts/roboto-classic">Roboto</a>, Copyright 2011 The Roboto Project Authors</td><td><a href="https://openfontlicense.org">SIL Open Font License 1.1</a></td></tr>
 <tr><td>Logo to airline mapping</td><td><a href="https://www.wikidata.org/">Wikidata</a></td><td>CC0</td></tr>

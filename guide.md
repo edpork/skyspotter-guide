@@ -1,6 +1,6 @@
 # SkySpotter User Guide
 
-SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.4.7.
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2.
 
 ## Quick start
 
@@ -46,16 +46,16 @@ Sample flight; the numbers match the table below.
 | 1 | Saved location in use, or "SkySpotter" | Open Wi-Fi and network |
 | 2 | Position in the list, such as "1 of 5" | Step with **<** and **>**, or tap the count to pick from a list |
 | 3 | Wi-Fi signal and live data status | Open Wi-Fi and network |
-| 4 | Route map: green is flown, grey is still to go | Open aircraft details |
+| 4 | Route map: green is flown, grey is still to go; a line traces the path the aircraft has actually flown | Open aircraft details |
 | 5 | Photo, or the airline logo if there is no photo | Open the photo page (photo) or aircraft details (logo) |
 | 6 | Operator, model, registration, altitude and speed | Open aircraft details |
-| 7 | Route, callsign, distance flown and to go, time to arrival | Open aircraft details |
+| 7 | Route, callsign, distance flown and to go, arrival time | Open aircraft details |
 | 8 | Page buttons | Change page, or pause |
 
 - **Arrows** hold your choice for 60 seconds, then cycling resumes.
 - **Picking from the list** holds that aircraft until it leaves range. To release it sooner, tap the count, then **Resume cycling**.
 - **Altitude mark:** ▲ after ALTITUDE means the aircraft is climbing, ▼ descending, and a short bar level. No mark means the rate is unknown.
-- **ETA** is time remaining, not a clock time. It is estimated from distance and current speed.
+- **ETA** is the arrival time on the display's clock, such as 18:42, or 6:42 PM with the 12-hour clock. **+1** means arrival is tomorrow. It uses the display's time zone, not the destination's, and is estimated from distance and current speed. Until SkySpotter knows the local time, it shows the time remaining instead, such as 2 h 05 min.
 - **No known route?** The map shows your local area, and the bar shows the aircraft's distance from you. The same happens with **Route not confirmed**, which means the listed route does not fit where the aircraft is.
 
 ### Clock and weather
@@ -63,6 +63,48 @@ Sample flight; the numbers match the table below.
 With no matching aircraft in range, Overhead shows the local time, current weather, a three-day outlook and the last aircraft seen. It switches back when an aircraft appears. Local time follows the location you set, including daylight saving, so there is no time zone to choose.
 
 ![Overhead with no aircraft in range, showing the clock, weather and three-day outlook](img/idle.png)
+
+This is the default for **SETTINGS** > **Screen** > **No aircraft in range**. That setting also offers flights elsewhere, airport weather, or a plain waiting message.
+
+### Flights elsewhere
+
+After a minute with nothing in range, Overhead shows aircraft near a busy airport instead, titled "Near Heathrow" or similar, with the usual route, photo and details. SkySpotter checks your own area every 20 seconds, and the first aircraft in range there brings the display straight back.
+
+- **Airports:** Los Angeles, Dallas, Chicago, Atlanta, New York, Heathrow, Amsterdam, Paris, Frankfurt, Istanbul, Dubai and Sydney. SkySpotter prefers those where it is daytime.
+- **Moving on:** it changes airport every 10 minutes, or sooner if one goes quiet.
+- **Not recorded:** these aircraft never appear in History, the Logbook or watchlist alerts.
+
+To turn it on, tap **SETTINGS** > **Screen**, then tap **No aircraft in range** until it reads **Flights elsewhere**. It is off by default.
+
+### Airport weather
+
+Airport weather shows the latest METAR, the standard aviation weather report, for an airport you choose. It appears whenever nothing is in range.
+
+![Airport weather for Toronto Pearson in good conditions, with a green VFR badge](img/metar-vfr.png)
+![Airport weather for Heathrow in poor conditions, with a red IFR badge](img/metar-ifr.png)
+
+- **Top:** the airport code and the display's local time.
+- **Badge:** the flight category: VFR green, MVFR blue, IFR red, LIFR magenta.
+- **Report time:** in UTC with its age, such as "2200Z, 23 min ago". It turns gold once the report is more than 3 hours old.
+- **Wind:** direction in degrees true and speed in knots, with gusts; VRB means variable, and Calm means no wind.
+- **Visibility** in statute miles (SM), and **ceiling**, the lowest broken (BKN) or overcast (OVC) cloud layer.
+- **Temperature and dew point** in °C or °F, as set in Screen; **altimeter** pressure in hPa and inHg.
+- **Raw report** in up to three lines, with the credit "aviationweather.gov".
+
+To choose the airport:
+
+1. Tap **SETTINGS** > **Screen**, then tap **No aircraft in range** until it reads **Flights elsewhere**.
+2. Tap the row again. The **Airport weather** page opens.
+3. Enter the airport's 4-character ICAO code, such as CYYZ, KJFK or EGLL, then tap **Save**. **Next option** skips to the waiting message instead.
+
+The row then reads "Airport weather CYYZ". Tap it to change the airport. The report is refreshed at most every 15 minutes, and only while this screen is chosen. If a refresh fails, the last report stays on screen.
+
+| Message | Meaning |
+| --- | --- |
+| Fetching the latest report... | Waiting for the first report |
+| No recent report from this station. Check the code in Settings > Screen. | The code is wrong, or the station has not reported recently |
+| The weather service did not answer. Retrying. | A refresh failed; SkySpotter tries again by itself |
+| The weather service refused the request. | The service turned the request away; try again later |
 
 ### Aircraft details and photo
 
@@ -72,13 +114,16 @@ Details lists the registration, type, operator and route, and whether the aircra
 
 ### Radar
 
-Radar plots aircraft around your location with north at the top. Each ring is a quarter of your radar range, and the gold aircraft is the one selected on Overhead. Watchlist aircraft have an orange ring, or red for an emergency. Tap a callsign in the list for its details; the symbols on the plot do not respond to taps.
+Radar plots aircraft around your location with north at the top. Each ring is a quarter of your radar range, and the gold aircraft is the one selected on Overhead. Watchlist aircraft have an orange ring, or red for an emergency. A line behind each aircraft traces where it has flown; the selected aircraft's line is gold. Tap a callsign in the list for its details; the symbols on the plot do not respond to taps.
 
 ![Radar page with range rings and a list of nearby aircraft; one watchlist aircraft is ringed in orange](img/radar.png)
+![Radar with the gold flown trail behind the selected aircraft](img/radar-trail.png)
+
+Trails show best when following a flight for a while: SkySpotter keeps the whole flight, simplified as it grows.
 
 ### History
 
-History lists the last six aircraft selected on Overhead, newest first, with the local time each was selected. The list clears when SkySpotter restarts. This page also opens **Follow a flight** and the **Logbook**.
+History lists the last six aircraft selected on Overhead, newest first, with the local time each was selected. The list clears when SkySpotter restarts. Aircraft from Flights elsewhere are never listed. This page also opens **Follow a flight** and the **Logbook**.
 
 ![History page with times and callsigns](img/history.png)
 ![Logbook with counts, top airlines and records](img/logbook.png)
@@ -89,12 +134,12 @@ Follow one flight anywhere in the world that the data source’s receivers cover
 
 1. Tap **HISTORY** > **Follow a flight**.
 2. Enter a callsign or registration, then tap **Callsign** or **Registration** to match. Use the callsign, such as ACA787, not the ticket number AC787.
-3. Overhead shows the flight once it is airborne. Until then, it tells you whether the flight is on the ground or not in coverage.
+3. Overhead shows the flight once it is airborne. Until then, Overhead keeps the clock and weather (or airport weather) with a banner such as "Waiting for ACA105", the flight's status and a **Stop** button. With **Waiting message** chosen in Screen, the follow panel below shows instead.
 
-SkySpotter returns to your area 10 minutes after the flight lands. To stop sooner, tap **HISTORY**, then the button that reads **Stop** and the flight’s name. A restart also ends it.
+SkySpotter returns to your area 10 minutes after the flight lands. To stop sooner, tap **HISTORY**, then the button that reads **Stop** and the flight’s name. A follow carries on after a restart or power cut.
 
 ![Keyboard for entering a flight to follow](img/follow-entry.png)
-![Waiting screen with a Stop following button](img/follow-waiting.png)
+![Follow panel, shown with Waiting message, with a Stop following button](img/follow-waiting.png)
 
 ### Logbook
 
@@ -143,7 +188,7 @@ These settings decide which aircraft appear on Overhead and Radar.
 | Aircraft types | All, airliners and jets, no helicopters | All |
 | Viewing direction | Eight compass directions, ±45°, ±60° or ±90° wide, or all | All directions |
 
-Use **Viewing direction** to match a window: choose the way it faces and how wide the view is. Aircraft with an unknown altitude or type are never hidden by those filters. **Show all aircraft** clears every filter but keeps the radar range.
+Use **Viewing direction** to match a window: choose the way it faces and how wide the view is. Aircraft with an unknown altitude or type are never hidden by those filters. Watchlist aircraft always show, whatever these filters say, as long as they are within the radar range. **Show all aircraft** clears every filter but keeps the radar range.
 
 ![Aircraft shown settings](img/aircraft-shown.png)
 ![Compass for choosing a viewing direction](img/direction.png)
@@ -156,7 +201,7 @@ The Watchlist alerts you when an aircraft of interest appears. Tap **Aircraft sh
 - **Rare heavies:** the A380, 747, An-124, An-225, C-5 and Beluga families. On by default.
 - **Your own entries:** up to five registrations, aircraft types or callsigns.
 
-A match shows a banner for 30 seconds, orange for most and red for emergencies. Tap it to see the aircraft. Each aircraft alerts once every 30 minutes at most, and only if it passes your other filters.
+A match shows a banner for 30 seconds, orange for most and red for emergencies. Tap it to see the aircraft. Each aircraft alerts once every 30 minutes at most. Watched aircraft show and alert even when Aircraft shown would hide them, as long as they are within the radar range.
 
 ![Watchlist settings](img/watchlist.png)
 ![Orange watchlist banner above the page buttons](img/banner.png)
@@ -181,7 +226,7 @@ With cycling off, Overhead follows the nearest aircraft. **Restore defaults** re
 | Brightness | 25, 50, 75 or 100% | 100% |
 | Night mode | Off, dim, screen off | Off |
 | Night hours | Start at 21:00, 22:00, 23:00 or 00:00; end at 06:00 or 07:00 | 22:00 to 07:00 |
-| No aircraft in range | Clock and weather, waiting message | Clock and weather |
+| No aircraft in range | Clock and weather, flights elsewhere, airport weather, waiting message | Clock and weather |
 | Clock | 24-hour, 12-hour | 24-hour |
 | Temperature | °C, °F | °C |
 
@@ -214,7 +259,7 @@ This returns SkySpotter to its out-of-the-box settings. It cannot be undone. Aft
 2. Read what will be erased, then tap **Continue**.
 3. Wait for **Erase and restart** to turn red, then tap it. To back out, tap **Keep my settings**.
 
-- **Erased:** location, radar range, saved locations, Wi-Fi networks, display and screen settings, filters, watchlist and logbook.
+- **Erased:** location, radar range, saved locations, Wi-Fi networks, display and screen settings, filters, watchlist, logbook, the flight being followed, the airport weather code and the record of which What's new screen you have seen.
 - **Kept:** the software version, update access and the **Install automatically** setting.
 
 ![What the reset erases and keeps](img/reset-1.png)
@@ -230,6 +275,12 @@ SkySpotter checks for a new version shortly after it starts and then every hour.
 4. Return to **Updates** and confirm the new version number.
 
 Your networks, locations, settings, watchlist and logbook are kept.
+
+### What's new
+
+After each update, a What's new screen follows the start-up screen. It lists the changes, newest first, including any versions the display missed. Tap **OK** to close it; it shows once per version. A new or reset display opens set-up instead.
+
+![What's new after an update, listing 0.5.2 and 0.5.1](img/whats-new.png)
 
 ### If an update fails
 
@@ -276,6 +327,9 @@ SkySpotter gets positions from adsb.fi and switches to the backup, adsb.lol, by 
 | A "?" in a network name | The name has a character the screen cannot show | Select it as normal; it still connects |
 | Weak signal close to the router | The internal antenna may be disconnected | Compare the reading in **Nearby**: about −35 dBm is strong, −77 dBm or lower is unreliable |
 | "Update access denied (HTTP 401)" | The device's update access key has expired or been replaced | Ask the maintainer to store a new key over USB; live tracking is unaffected |
+| A low aircraft appears despite a high Lowest altitude | It is on your watchlist, which overrides the filters | Nothing; edit the Watchlist if you don't want it |
+| Overhead shows "Near Heathrow" or another airport | **Flights elsewhere** is on and nothing is in range at home | Nothing; set **No aircraft in range** to another option to stop it |
+| "No recent report from this station" | The airport code is wrong, or the station is not reporting | Check the code in **Screen** > **No aircraft in range** |
 | Taps ignored after power-on | The start-up screen is showing | Wait 10 seconds |
 | Screen is dim or dark at night | Night mode is on | Tap once to light it, then tap again to use it |
 | Clock shows “--:--” or weather is missing | The weather service has not replied for this location yet | Wait a few minutes; if it persists, check Wi-Fi and network |
@@ -297,6 +351,7 @@ SkySpotter is for interest only. Do not use it for navigation or safety decision
 | Saved locations | 6 |
 | Your own watchlist entries | 5 |
 | Weather updates | Every 30 minutes at most |
+| Airport weather updates | Every 15 minutes at most, only while chosen |
 | Wi-Fi | 2.4 GHz, password-protected |
 | Power | USB-C, 5 V |
 
@@ -309,13 +364,14 @@ SkySpotter is for interest only. Do not use it for navigation or safety decision
 | Routes | VRS standing data through adsb.lol; adsbdb.com as a second check |
 | Photographs | planespotters.net, credited on screen |
 | Weather and local time | Open-Meteo.com (CC BY 4.0) |
+| Airport weather | aviationweather.gov (US Aviation Weather Center, public domain) |
 | Maps | Natural Earth (public domain) |
 | Typeface | Roboto (SIL Open Font License 1.1) |
 | Airline logos | Wikimedia Commons; see [Credits](credits.html) |
 
 ### Privacy
 
-SkySpotter sends its set location to the position sources so they can return nearby aircraft. The weather service receives it rounded to about 1 km. Following a flight sends its callsign or registration. Wi-Fi passwords are stored on the device without encryption. Before passing it on, use Reset all settings to erase your networks, locations, watchlist and logbook. The update access key stays on the device.
+SkySpotter sends its set location to the position sources so they can return nearby aircraft. The weather service receives it rounded to about 1 km. Following a flight sends its callsign or registration, and the flight is stored on the device until the follow ends. Airport weather sends only the airport code. Wi-Fi passwords are stored on the device without encryption. Before passing it on, use Reset all settings to erase your networks, locations, watchlist, logbook and stored follow. The update access key stays on the device.
 
 ## About
 
@@ -337,6 +393,7 @@ SkySpotter relies on these services and assets:
 - **Routes:** [Virtual Radar Server standing data](https://github.com/vradarserver/standing-data) (CC0), served by adsb.lol; ADSBdb as a second check.
 - **Photographs:** [Planespotters.net](https://www.planespotters.net/). Each photo remains its photographer's work and is credited on screen.
 - **Weather and local time:** [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+- **Airport weather:** METAR reports from the [US Aviation Weather Center](https://aviationweather.gov/) (aviationweather.gov), US government data in the public domain, credited on screen.
 - **Maps:** Made with [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - **Typeface:** [Roboto](https://github.com/googlefonts/roboto-classic), Copyright 2011 The Roboto Project Authors, SIL Open Font License 1.1.
 - **Airline logos:** 591 logos from Wikimedia Commons, most in the public domain. Sources, artists and licences are on the [Credits page](credits.html).
