@@ -41,6 +41,12 @@
 <li><a href="#if-an-update-fails">If an update fails</a></li>
 </ul>
 </li>
+<li><a href="#101-inch-display">10.1-inch display</a><ul>
+<li><a href="#what-is-different">What is different</a></li>
+<li><a href="#updates-on-the-101-inch-display">Updates on the 10.1-inch display</a></li>
+<li><a href="#more-than-one-display-at-home">More than one display at home</a></li>
+</ul>
+</li>
 <li><a href="#troubleshooting">Troubleshooting</a><ul>
 <li><a href="#live-data-status">Live data status</a></li>
 <li><a href="#common-problems">Common problems</a></li>
@@ -58,7 +64,7 @@
 </ul>
 </div>
 </details>
-<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2.</p>
+<p>SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2 on the 4.3-inch and 10.1-inch displays. The pictures show the 4.3-inch display; <a href="#101-inch-display">10.1-inch display</a> lists what is different on the larger screen.</p>
 <h2 id="quick-start">Quick start</h2>
 <p>You need a USB-C supply (5 V), a password-protected 2.4 GHz Wi-Fi network and its password, and a phone to look up your location.</p>
 <ol>
@@ -429,6 +435,68 @@
 </ul>
 <p>If set-up says "Updates are not set up on this display", or <strong>Updates</strong> says a USB tool is required, the display has no update access key. Whoever maintains the display can store one over USB. Live tracking works without it.</p>
 <p><strong>Install automatically</strong> is off by default. With it on, SkySpotter installs each new version when it finds one, then restarts. After a failed update it waits an hour before trying again.</p>
+<h2 id="101-inch-display">10.1-inch display</h2>
+<p>SkySpotter on the 10.1-inch display has the same features as the 4.3-inch display, laid out for a larger screen. Stand it in landscape with the USB-C ports on the right. Both displays use the same version numbers. The build code under <strong>SETTINGS</strong> &gt; <strong>About</strong> is different for each.</p>
+<div class="shots"><img loading="lazy" alt="Overhead on the 10.1-inch display, with nearby aircraft along the bottom" src="img/large-overhead.png" /></div>
+<h3 id="what-is-different">What is different</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>On the 10.1-inch display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aircraft picker</td>
+<td>Shows every aircraft in range on one page, up to eight, with airline logo, route, distance and altitude. Tap one to keep it on Overhead. Tap <strong>Resume cycling</strong> or <strong>Return to automatic</strong> to let SkySpotter choose again</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Lists the last 16 aircraft. Those still in range show their distance in blue; tap one for its details. The list starts empty after a restart</td>
+</tr>
+<tr>
+<td>Logbook</td>
+<td>Adds a chart of aircraft seen on each of the last seven days, and shows the top five airlines and types</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Every choice is on show; tap the one you want. Changes are saved at once</td>
+</tr>
+<tr>
+<td>Aircraft shown</td>
+<td>Viewing direction is on this page. Altitude limits that conflict are greyed out</td>
+</tr>
+<tr>
+<td>Radar range</td>
+<td>Quick choices are round numbers in your distance unit. <strong>Other</strong> opens a keypad in the same unit: 1 to 100 km, 1 to 54 nautical miles or 1 to 62 miles</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>An example shows your chosen units</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>Night hours are set as a start time and an end time</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots"><img loading="lazy" alt="The aircraft picker with eight aircraft on one page" src="img/large-picker.png" />
+<img loading="lazy" alt="History with 16 recent aircraft" src="img/large-history.png" />
+<img loading="lazy" alt="Logbook with the seven-day chart and the top airlines and types" src="img/large-logbook.png" />
+<img loading="lazy" alt="Aircraft shown, with every choice on show" src="img/large-aircraft-shown.png" /></div>
+<h3 id="updates-on-the-101-inch-display">Updates on the 10.1-inch display</h3>
+<p>Tap <strong>SETTINGS</strong> &gt; <strong>Updates</strong>, then <strong>Check now</strong>. If an update is offered, tap <strong>Install</strong>.</p>
+<ul>
+<li>SkySpotter keeps working while the update downloads.</li>
+<li>The screen then goes dark for about a minute while the update is saved. Do not unplug it. SkySpotter restarts by itself.</li>
+<li>If a new version does not start properly, SkySpotter goes back to the previous version by itself. The Updates page then says that the version did not start last time.</li>
+<li>Your settings, Wi-Fi networks, locations and logbook are kept.</li>
+</ul>
+<p>Like the 4.3-inch display, it needs update access stored once by USB.</p>
+<div class="shots"><img loading="lazy" alt="Updates page on the 10.1-inch display" src="img/large-updates.png" /></div>
+<h3 id="more-than-one-display-at-home">More than one display at home</h3>
+<p>Several SkySpotters can share one internet connection. The aircraft data service limits how often one address may ask, so a display may now and then miss an update and catch up about 10 seconds later.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>Start with the status at the top right of the main pages. Tap it to see the connection and the reason for any failure.</p>
 <p>SkySpotter gets positions from adsb.fi and switches to the backup, adsb.lol, by itself if adsb.fi fails twice in a row. It checks adsb.fi every 5 minutes and goes back when the check succeeds, or at once if adsb.lol also fails twice in a row. You don't need to do anything when the source changes.</p>

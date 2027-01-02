@@ -1,6 +1,6 @@
 # SkySpotter User Guide
 
-SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2.
+SkySpotter shows the aircraft flying near you on a standalone Wi-Fi touchscreen. When the sky is quiet, it shows the time and weather. This guide covers firmware 0.5.2 on the 4.3-inch and 10.1-inch displays. The pictures show the 4.3-inch display; [10.1-inch display](#101-inch-display) lists what is different on the larger screen.
 
 ## Quick start
 
@@ -294,6 +294,47 @@ Wait first; the updater recovers from most failures by itself.
 If set-up says "Updates are not set up on this display", or **Updates** says a USB tool is required, the display has no update access key. Whoever maintains the display can store one over USB. Live tracking works without it.
 
 **Install automatically** is off by default. With it on, SkySpotter installs each new version when it finds one, then restarts. After a failed update it waits an hour before trying again.
+
+## 10.1-inch display
+
+SkySpotter on the 10.1-inch display has the same features as the 4.3-inch display, laid out for a larger screen. Stand it in landscape with the USB-C ports on the right. Both displays use the same version numbers. The build code under **SETTINGS** > **About** is different for each.
+
+![Overhead on the 10.1-inch display, with nearby aircraft along the bottom](img/large-overhead.png)
+
+### What is different
+
+| Page | On the 10.1-inch display |
+| --- | --- |
+| Aircraft picker | Shows every aircraft in range on one page, up to eight, with airline logo, route, distance and altitude. Tap one to keep it on Overhead. Tap **Resume cycling** or **Return to automatic** to let SkySpotter choose again |
+| History | Lists the last 16 aircraft. Those still in range show their distance in blue; tap one for its details. The list starts empty after a restart |
+| Logbook | Adds a chart of aircraft seen on each of the last seven days, and shows the top five airlines and types |
+| Settings | Every choice is on show; tap the one you want. Changes are saved at once |
+| Aircraft shown | Viewing direction is on this page. Altitude limits that conflict are greyed out |
+| Radar range | Quick choices are round numbers in your distance unit. **Other** opens a keypad in the same unit: 1 to 100 km, 1 to 54 nautical miles or 1 to 62 miles |
+| Display | An example shows your chosen units |
+| Screen | Night hours are set as a start time and an end time |
+
+![The aircraft picker with eight aircraft on one page](img/large-picker.png)
+![History with 16 recent aircraft](img/large-history.png)
+![Logbook with the seven-day chart and the top airlines and types](img/large-logbook.png)
+![Aircraft shown, with every choice on show](img/large-aircraft-shown.png)
+
+### Updates on the 10.1-inch display
+
+Tap **SETTINGS** > **Updates**, then **Check now**. If an update is offered, tap **Install**.
+
+- SkySpotter keeps working while the update downloads.
+- The screen then goes dark for about a minute while the update is saved. Do not unplug it. SkySpotter restarts by itself.
+- If a new version does not start properly, SkySpotter goes back to the previous version by itself. The Updates page then says that the version did not start last time.
+- Your settings, Wi-Fi networks, locations and logbook are kept.
+
+Like the 4.3-inch display, it needs update access stored once by USB.
+
+![Updates page on the 10.1-inch display](img/large-updates.png)
+
+### More than one display at home
+
+Several SkySpotters can share one internet connection. The aircraft data service limits how often one address may ask, so a display may now and then miss an update and catch up about 10 seconds later.
 
 ## Troubleshooting
 
